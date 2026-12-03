@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Store Stock Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>💊 MediStock</h2>
+  <p class="side-subtitle">Inventory Management</p>
+  <nav>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#inventory">📦 Inventory</a>
+    <a href="#addMedicine">➕ Add Medicine</a>
+    <a href="#activity">📋 Recent Activity</a>
+  </nav>
+  <div class="side-footer">Medical Store Management</div>
+</div>
+
+<main class="main">
+  <header>
+    <div>
+      <h1>Medical Store Dashboard</h1>
+      <p>Manage your medicine inventory efficiently.</p>
+    </div>
+    <button class="primary-btn" onclick="openForm()">+ Add Medicine</button>
+  </header>
+
+  <section id="dashboard" class="stats">
+    <div class="stat-card">
+      <span>Total Medicines</span>
+      <h2 id="totalMedicines">0</h2>
+      <small>Medicine entries</small>
+    </div>
+    <div class="stat-card">
+      <span>Total Stock Units</span>
+      <h2 id="totalUnits">0</h2>
+      <small>Available quantity</small>
+    </div>
+    <div class="stat-card">
+      <span>Stock Value</span>
+      <h2 id="stockValue">₹0</h2>
+      <small>Based on MRP</small>
+    </div>
+    <div class="stat-card warning">
+      <span>Low Stock</span>
+      <h2 id="lowStock">0</h2>
+      <small>Needs restocking</small>
+    </div>
+    <div class="stat-card danger">
+      <span>Expiring Soon</span>
+      <h2 id="expiringSoon">0</h2>
+      <small>Within 60 days</small>
+    </div>
+  </section>
+
+  <section id="addMedicine" class="panel form-panel">
+    <div class="section-heading">
+      <div>
+        <h2 id="formTitle">Add New Medicine</h2>
+        <p>Enter medicine details below.</p>
+      </div>
+    </div>
+
+    <form id="medicineForm">
+      <input type="hidden" id="editId">
+
+      <div class="form-grid">
+        <div>
+          <label>Medicine Name *</label>
+          <input id="name" type="text" placeholder="e.g. Paracetamol" required>
+        </div>
+
+        <div>
+          <label>Batch Number *</label>
+          <input id="batch" type="text" placeholder="e.g. BATCH001" required>
+        </div>
+
+        <div>
+          <label>Expiry Date *</label>
+          <input id="expiry" type="date" required>
+        </div>
+
+        <div>
+          <label>Quantity *</label>
+          <input id="quantity" type="number" min="0" placeholder="100" required>
+        </div>
+
+        <div>
+          <label>Minimum Stock Alert *</label>
+          <input id="minimum" type="number" min="0" value="10" required>
+        </div>
+
+        <div>
+          <label>MRP per Unit (₹) *</label>
+          <input id="mrp" type="number" min="0" step="0.01" placeholder="10.00" required>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn" id="saveBtn">Save Medicine</button>
+        <button type="button" class="secondary-btn" onclick="resetForm()">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="inventory" class="panel">
+    <div class="section-heading">
+      <div>
+        <h2>Medicine Inventory</h2>
+        <p>Manage all your medicine stock.</p>
+      </div>
+      <input type="search" id="search" placeholder="🔍 Search medicine...">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Batch No.</th>
+            <th>Expiry Date</th>
+            <th>Quantity</th>
+            <th>MRP</th>
+            <th>Stock Value</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="medicineList"></tbody>
+      </table>
+    </div>
+    <p id="emptyMessage" class="empty">No medicines added yet.</p>
+  </section>
+
+  <section id="activity" class="panel">
+    <h2>Recent Activity</h2>
+    <div id="activityList" class="activity-list">
+      <p class="empty">No recent activity.</p>
+    </div>
+  </section>
+
+  <footer>
+    Medical Store Stock Register © 2026
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
